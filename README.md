@@ -29,6 +29,11 @@ cp .env.example .env          # optional — the defaults work as-is
 uv run streamlit run src/app.py --server.port 8550
 ```
 
+To start the orchestrator **and** every app it lists (expected as sibling
+directories, e.g. after a reboot): `./start-all.sh`. Running apps are left
+alone; the script exits non-zero if any app does not answer within 60 s. Logs
+go to `/tmp/<app>-app.log`; stop an app with `./tunnel.sh stop` in its directory.
+
 Port **8550** avoids Streamlit's default 8501 and the ports of the apps it routes
 to. Override with `APP_PORT` in `.env`.
 

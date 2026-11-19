@@ -23,6 +23,7 @@ rather than a missing feature.
 | `src/config.py` | Scalars from the environment (python-dotenv) into a frozen `Config`. |
 | `src/theme.py` | Forest palette + `build_css()`, ported from `local_summarizer`. |
 | `apps.toml` | The app registry. Adding an app = five lines here, no code change. |
+| `start-all.sh` | Operator script: starts the orchestrator and the four apps (sibling directories) detached, skips any already listening, then checks each answers. Not part of the app — §5.4 still holds for `src/`. |
 | `deploy/ai.brenk.com.conf` | nginx config for the reverse proxy that gives the apps their permanent URLs. Not code — a file to install on another machine. |
 
 Data flow, once per page load:
@@ -105,6 +106,7 @@ merging or dropping one. `uv run pytest`. Map: [docs/testing.md](docs/testing.md
 ```bash
 uv sync
 uv run streamlit run src/app.py --server.port 8550
+./start-all.sh       # orchestrator + all four apps, no tunnels (nginx serves them)
 ./tunnel.sh          # + Cloudflare quick tunnel, prints the public URL
 ./tunnel.sh stop
 ```
