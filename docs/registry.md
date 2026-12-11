@@ -53,6 +53,7 @@ proxy at one path per app:
 | KI-WissensWiki (8520) | `https://ai.brenk.com/wiwi/` |
 | KI-Zusammenfassung (8530) | `https://ai.brenk.com/smrz/` |
 | KI-Übersetzer (8560) | `https://ai.brenk.com/trns/` |
+| KI-Tabellen (8570) | `https://ai.brenk.com/tbl/` |
 
 The **trailing slash is required**, not cosmetic: Streamlit's asset links are
 relative, and without the slash they resolve at the site root and the app renders

@@ -64,6 +64,7 @@ Lokale BRENK-KI-Werkzeuge …         <- subtitle caption
 +----------------------------------+
 +-- Services ----------------------+
 | [ 🔎 Summary ] [ 🌐 Übersetzer ] |
+| [ 📊 Tabellen ]                  |
 +----------------------------------+
 [ Status aktualisieren ]
 ```

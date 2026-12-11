@@ -23,7 +23,7 @@ rather than a missing feature.
 | `src/config.py` | Scalars from the environment (python-dotenv) into a frozen `Config`. |
 | `src/theme.py` | Forest palette + `build_css()`, ported from `local_summarizer`. |
 | `apps.toml` | The app registry. Adding an app = five lines here, no code change. |
-| `start-all.sh` | Operator script: starts the orchestrator and the four apps (sibling directories) detached, skips any already listening, then checks each answers. Not part of the app — §5.4 still holds for `src/`. |
+| `start-all.sh` | Operator script: starts the orchestrator and the five apps (sibling directories) detached, skips any already listening, then checks each answers. Not part of the app — §5.4 still holds for `src/`. |
 | `deploy/ai.brenk.com.conf` | nginx config for the reverse proxy that gives the apps their permanent URLs. Not code — a file to install on another machine. |
 
 Data flow, once per page load:
@@ -83,7 +83,7 @@ palette colour is actually applied, which caught the dead key.
 
 ## Registered apps
 
-All four sit behind the nginx proxy, so all four have permanent URLs. The
+All five sit behind the nginx proxy, so all five have permanent URLs. The
 orchestrator itself is what `https://ai.brenk.com/` serves.
 
 | App | Port | Public URL | `baseUrlPath` | Panel (`section`) |
@@ -92,6 +92,7 @@ orchestrator itself is what `https://ai.brenk.com/` serves.
 | 🧠 BrAIn | 8511 | `https://ai.brenk.com/brain/` | `brain` | Wissensmanagement, right |
 | 🔎 KI-Zusammenfassung | 8530 | `https://ai.brenk.com/smrz/` | `smrz` | Services, left |
 | 🌐 KI-Übersetzer | 8560 | `https://ai.brenk.com/trns/` | `trns` | Services, right |
+| 📊 KI-Tabellen | 8570 | `https://ai.brenk.com/tbl/` | `tbl` | Services, left (second row) |
 
 Each `section` is one bordered panel with a two-column grid, stacked in order of
 first use. The split is data-driven; `app.py` names no app.
@@ -106,7 +107,7 @@ merging or dropping one. `uv run pytest`. Map: [docs/testing.md](docs/testing.md
 ```bash
 uv sync
 uv run streamlit run src/app.py --server.port 8550
-./start-all.sh       # orchestrator + all four apps, no tunnels (nginx serves them)
+./start-all.sh       # orchestrator + all five apps, no tunnels (nginx serves them)
 ./tunnel.sh          # + Cloudflare quick tunnel, prints the public URL
 ./tunnel.sh stop
 ```

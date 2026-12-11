@@ -84,12 +84,14 @@ def test_missing_file_is_rejected(tmp_path):
 def test_the_shipped_registry_is_valid():
     # The real apps.toml must parse — a broken one breaks the whole page.
     apps = load_apps(ROOT / "apps.toml")
-    assert {a.port for a in apps} == {8511, 8520, 8530, 8560}
+    assert {a.port for a in apps} == {8511, 8520, 8530, 8560, 8570}
     by_section = {s: [a.name for a in apps if a.section == s] for s in {a.section for a in apps}}
     assert by_section == {
         "Wissensmanagement": ["KI-WissensWiki", "BrAIn"],
-        "Services": ["KI-Zusammenfassung", "KI-Übersetzer"],
+        "Services": ["KI-Zusammenfassung", "KI-Übersetzer", "KI-Tabellen"],
     }
+    tables = next(a for a in apps if a.name == "KI-Tabellen")
+    assert (tables.port, tables.url) == (8570, "https://ai.brenk.com/tbl/")
 
 
 def test_section_defaults_to_empty(apps_file):

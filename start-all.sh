@@ -19,6 +19,8 @@ APPS=(
   "KB_BS_local-wiki-he|8520|wiwi|/tmp/wiki-app.log|uv run python scripts/run_app.py --port 8520"
   "local_summarizer|8530|smrz|/tmp/summarizer-app.log|uv run streamlit run src/app.py --server.port 8530 --server.headless true"
   "local_translator|8560|trns|/tmp/translator-app.log|uv run streamlit run src/app/ui.py --server.port 8560 --server.headless true"
+  # env sets the GPU: nohup runs the word-split command, so a bare VAR=1 prefix would not work.
+  "local_tablehandler|8570|tbl|/tmp/tablehandler-app.log|env CUDA_VISIBLE_DEVICES=1 uv run streamlit run src/app/ui.py --server.port 8570 --server.headless true"
 )
 
 listening() { ss -ltn | grep -q ":$1 "; }
@@ -43,7 +45,8 @@ check_app() {
   # The app's own page, not /_stcore/health: the wiki may run on NiceGUI.
   local url="http://localhost:$port/${base:+$base/}"
   for _ in $(seq "$WAIT"); do
-    if curl -sf -o /dev/null "$url"; then
+    # -m 2: a foreign process holding the port may accept but never answer; don't hang on it.
+    if curl -sf -m 2 -o /dev/null "$url"; then
       echo "  OK      $dir (:$port)"
       return 0
     fi
@@ -59,7 +62,7 @@ for entry in "${APPS[@]}"; do
   start_app "$dir" "$port" "$log" "$cmd"
 done
 
-echo "Prüfe Erreichbarkeit (bis zu ${WAIT}s je App):"
+echo "Prüfe Erreichbarkeit (bis zu ${WAIT} Versuche je App):"
 failed=0
 for entry in "${APPS[@]}"; do
   IFS='|' read -r dir port base log _ <<< "$entry"

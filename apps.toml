@@ -57,6 +57,14 @@ port     = 8560
 url      = "https://ai.brenk.com/trns/"
 section  = "Services"
 
+[[apps]]
+name     = "KI-Tabellen"
+hint     = "Lokale KI-Extraktion von Tabellen aus Dokumenten nach Excel, Markdown und JSON"
+icon     = "📊"
+port     = 8570
+url      = "https://ai.brenk.com/tbl/"
+section  = "Services"
+
 # Template — copy, uncomment, fill in. Give the app a path in the nginx config
 # and set the app's own baseUrlPath to match (docs/reverse-proxy.md); the two
 # must always agree.
