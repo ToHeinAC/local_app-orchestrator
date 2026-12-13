@@ -111,19 +111,37 @@ def build_css(t: dict = FOREST) -> str:
     /* Equal card heights: a longer hint wraps to more lines, which would
        otherwise leave the shorter card stunted next to it. Stretch every card
        in a row to the tallest one, then push the Open button to the bottom so
-       the buttons line up. Height, not a fixed px value — the text decides. */
+       the buttons line up. Flex growth, not a fixed px value — the text
+       decides. Streamlit 1.59 DOM:
+       stColumn > stVerticalBlock > stLayoutWrapper > stVerticalBlock (card).
+       No height: 100% on stColumn — a non-auto height disables the stretch. */
     [data-testid="stHorizontalBlock"] {{ align-items: stretch !important; }}
     [data-testid="stColumn"],
-    [data-testid="stColumn"] > div,
-    [data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"],
-    [data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div {{
-        height: 100% !important;
-    }}
-    [data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"] > div {{
+    [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+    [data-testid="stColumn"] [data-testid="stLayoutWrapper"],
+    [data-testid="stColumn"] [data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"] {{
         display: flex !important;
         flex-direction: column !important;
     }}
-    [data-testid="stColumn"] .stLinkButton {{ margin-top: auto !important; }}
+    [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+    [data-testid="stColumn"] [data-testid="stLayoutWrapper"],
+    [data-testid="stColumn"] [data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"] {{
+        flex: 1 1 auto !important;
+    }}
+    [data-testid="stColumn"] [data-testid="stElementContainer"]:has(.stLinkButton) {{
+        margin-top: auto !important;
+    }}
+
+    /* The hint (the caption right after the card's h3 title) always reserves
+       two lines, so a one-line hint does not make its card shorter than the
+       cards in other panels. Longer hints still grow; nothing is clipped.
+       On the <p>, not the container: the <p> carries a bottom margin that the
+       container cancels with a negative one, so only the <p> counts lines. */
+    [data-testid="stElementContainer"]:has(h3) + [data-testid="stElementContainer"]
+    [data-testid="stCaptionContainer"] p {{
+        line-height: 1.5 !important;
+        min-height: 3em !important;
+    }}
 
     [data-testid="stCaptionContainer"],
     [data-testid="stCaptionContainer"] * {{ color: {t['text_muted']} !important; }}

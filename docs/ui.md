@@ -59,18 +59,17 @@ shell from the TOML before Python runs. **Keep the two in sync.**
 KI-Anwendungen                      <- title
 Lokale BRENK-KI-Werkzeuge …         <- subtitle caption
 --------------------------------
-+-- Wissensmanagement -------------+   <- one panel per registry `section`
-| [ 📚 Wiki ]    [ 🧠 BrAIn ]      |   <- two-column grid inside the panel
-+----------------------------------+
-+-- Services ----------------------+
-| [ 🔎 Summary ] [ 🌐 Übersetzer ] |
-| [ 📊 Tabellen ]                  |
-+----------------------------------+
++-- Wissensmanagement -------------------------+   <- one panel per registry `section`
+| [ 📚 Wiki ]    [ 🧠 BrAIn ]                  |   <- three-column grid inside the panel
++----------------------------------------------+
++-- Services ----------------------------------+
+| [ 🔎 Summary ] [ 🌐 Übersetzer ] [ 📑 Tabellen ] |
++----------------------------------------------+
 [ Status aktualisieren ]
 ```
 
 Each registry `section` becomes one **bordered panel** with a heading and a
-**two-column grid** (`COLUMNS` in `app.py`); panels stack in the order their
+**three-column grid** (`COLUMNS` in `app.py`); panels stack in the order their
 section is first used, cards in registry order. The split is data-driven —
 `app.py` names no app. An app without a section gets a panel without heading.
 
@@ -89,10 +88,25 @@ the page (status is probed fresh on every load anyway).
 **Cards in a row are equal height.** Hints differ in length and wrap to different
 line counts, which would otherwise leave the shorter card stunted beside its
 neighbour. The theme stretches every card in a row to the tallest
-(`align-items: stretch` + `height: 100%`) and pushes the Open button to the
-card's foot (`margin-top: auto`) so the buttons line up. Deliberately *not* a
+(`align-items: stretch`, then `flex: 1` down the chain
+`stColumn > stVerticalBlock > stLayoutWrapper > stVerticalBlock` — the Streamlit
+1.59 DOM) and pushes the Open button's element container to the card's foot
+(`margin-top: auto`) so the buttons line up. No `height: 100%` on `stColumn`:
+a non-auto height silently disables the flex stretch. Deliberately *not* a
 fixed pixel height — the text decides how tall a row is, and a hard-coded height
 would clip the next hint someone writes.
+
+**Every hint reserves two lines** (`min-height: 3em` at `line-height: 1.5`), so a
+one-line hint still gives a card the same height as its two-line neighbours —
+across panels too, which the per-row stretch cannot reach. A hint longer than two
+lines still grows the card; nothing is clipped. The selector finds the hint as
+the caption right after the card's `h3` title, so the status caption is untouched.
+The rule sits on the caption's `<p>`, not its container: the `<p>` has a 15px
+bottom margin that the container cancels with -15px, so only the `<p>` counts.
+
+These selectors depend on Streamlit's DOM, which changes between versions (1.59
+dropped `stVerticalBlockBorderWrapper`). After a Streamlit upgrade, check the
+card heights in a real browser; the unit tests only see the CSS string.
 
 All UI strings are German module-level constants at the top of `app.py`. There is
 no i18n layer — one language, no need.

@@ -46,6 +46,11 @@ def test_cards_in_a_row_are_equal_height():
     css = theme.build_css()
     assert "align-items: stretch" in css
     assert "margin-top: auto" in css  # pushes the Open button to the card's foot
+    # Streamlit 1.59 DOM: stColumn > stVerticalBlock > stLayoutWrapper > card.
+    assert '[data-testid="stLayoutWrapper"]' in css
+    # Every hint reserves two lines, so cards match across panels too.
+    assert ":has(h3) + [data-testid=\"stElementContainer\"]" in css
+    assert "min-height: 3em" in css
 
 
 def test_a_custom_palette_overrides():
