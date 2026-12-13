@@ -25,7 +25,7 @@ Python, side-effect free apart from `config.load_dotenv()` and the socket probe.
    - `resolve()` — `url_file` → `url` → `http://<host>:<port>`, plus a `public`
      flag saying whether that URL works from outside this machine.
    - `is_online()` — TCP connect to `localhost:<port>`, `PROBE_TIMEOUT` seconds.
-4. `app.py` renders a card per app in a two-column grid.
+4. `app.py` renders a card per app in a three-column grid.
 
 No caching. Two apps × a 0.3 s worst-case probe against localhost is cheap, and a
 cache would show stale status right after starting an app — the opposite of what

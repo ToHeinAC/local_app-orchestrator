@@ -15,7 +15,7 @@
 #             tunnel.sh writes the fresh URL here. Apps served by the nginx
 #             reverse proxy have a permanent `url` and need no url_file.
 #   section   (optional) panel heading. Apps with the same section share one
-#             bordered panel with a two-column grid; panels appear in the order
+#             bordered panel with a three-column grid; panels appear in the order
 #             their section is first used. No section = a panel without heading.
 #
 # Resolution order for the Open button: url_file -> url -> http://<host>:<port>
@@ -59,8 +59,8 @@ section  = "Services"
 
 [[apps]]
 name     = "KI-Tabellen"
-hint     = "Lokale KI-Extraktion von Tabellen aus Dokumenten nach Excel, Markdown und JSON"
-icon     = "📊"
+hint     = "Lokale KI-Extraktion von Tabellen aus Dateien, Dokumenten, etc. nach Excel, JSON, etc."
+icon     = "📑"
 port     = 8570
 url      = "https://ai.brenk.com/tbl/"
 section  = "Services"

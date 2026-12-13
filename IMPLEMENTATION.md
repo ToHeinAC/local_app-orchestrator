@@ -89,12 +89,12 @@ orchestrator itself is what `https://ai.brenk.com/` serves.
 | App | Port | Public URL | `baseUrlPath` | Panel (`section`) |
 |---|---|---|---|---|
 | 📚 KI-WissensWiki | 8520 | `https://ai.brenk.com/wiwi/` | `wiwi` | Wissensmanagement, left |
-| 🧠 BrAIn | 8511 | `https://ai.brenk.com/brain/` | `brain` | Wissensmanagement, right |
+| 🧠 BrAIn | 8511 | `https://ai.brenk.com/brain/` | `brain` | Wissensmanagement, middle |
 | 🔎 KI-Zusammenfassung | 8530 | `https://ai.brenk.com/smrz/` | `smrz` | Services, left |
-| 🌐 KI-Übersetzer | 8560 | `https://ai.brenk.com/trns/` | `trns` | Services, right |
-| 📊 KI-Tabellen | 8570 | `https://ai.brenk.com/tbl/` | `tbl` | Services, left (second row) |
+| 🌐 KI-Übersetzer | 8560 | `https://ai.brenk.com/trns/` | `trns` | Services, middle |
+| 📑 KI-Tabellen | 8570 | `https://ai.brenk.com/tbl/` | `tbl` | Services, right |
 
-Each `section` is one bordered panel with a two-column grid, stacked in order of
+Each `section` is one bordered panel with a three-column grid, stacked in order of
 first use. The split is data-driven; `app.py` names no app.
 
 ## Tests
