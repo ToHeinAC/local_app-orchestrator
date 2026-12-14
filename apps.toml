@@ -70,7 +70,7 @@ section  = "Services"
 # url = "https://ai.brenk.com/<path>/" (docs/reverse-proxy.md).
 [[apps]]
 name     = "KI-Bericht nach PPTX"
-hint     = "Konvertiere Bericht nach Präsentation und umgekehrt"
+hint     = "Lokale KI-Konvertierung von Berichten in PowerPoint-Präsentationen und umgekehrt"
 icon     = "📽️"
 port     = 8580
 section  = "Services"
