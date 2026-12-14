@@ -72,6 +72,13 @@ Each registry `section` becomes one **bordered panel** with a heading and a
 section is first used, cards in registry order. The split is data-driven —
 `app.py` names no app. An app without a section gets a panel without heading.
 
+**Compact by design: the whole directory fits one screen** (target: ~1600×890 viewport).
+The theme shrinks headings (h1 1.9rem, panel h2 1.3rem, card h3 1.1rem, no
+heading padding cut to 0.25rem above / 0.75rem below — at 0 the headings
+overlap the text under them), halves the vertical gap between elements to 0.5rem,
+and sets the top padding to 4rem — less clips the title under Streamlit's toolbar. A further
+row of cards will need scrolling again; that is fine, but check it.
+
 Each card is an `st.container(border=True)`:
 
 ```

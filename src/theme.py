@@ -65,7 +65,13 @@ def build_css(t: dict = FOREST) -> str:
         font-family: 'Libre Baskerville', Georgia, serif !important;
         font-weight: 700;
     }}
-    h1 {{ font-size: 1.75rem; margin-bottom: 0.25rem; }}
+    /* Compact headings: the whole directory should fit one screen. Streamlit's
+       own heading rules outrank plain selectors, hence !important. */
+    h1, h2, h3 {{ line-height: 1.3 !important; }}
+    h1 {{ font-size: 1.9rem !important; padding: 0.25rem 0 !important; }}
+    h2 {{ font-size: 1.3rem !important; padding: 0.25rem 0 0.75rem !important; }}
+    h3 {{ font-size: 1.1rem !important; padding: 0.25rem 0 0.75rem !important; }}
+    [data-testid="stVerticalBlock"] {{ gap: 0.5rem !important; }}
 
     /* Link buttons are this app's primary action (Open). Streamlit renders them
        as <a>, so they need their own rules — .stButton does not reach them. */
@@ -150,6 +156,9 @@ def build_css(t: dict = FOREST) -> str:
 
     hr {{ border: none; border-top: 1px solid {t['border']}; margin: 1.25rem 0; }}
 
-    .block-container {{ padding-top: 1.5rem; padding-bottom: 2rem; }}
+    [data-testid="stMainBlockContainer"], .block-container {{
+        padding-top: 4rem !important;
+        padding-bottom: 1rem !important;
+    }}
     </style>
     """
