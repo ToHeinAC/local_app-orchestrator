@@ -15,7 +15,7 @@
 #             tunnel.sh writes the fresh URL here. Apps served by the nginx
 #             reverse proxy have a permanent `url` and need no url_file.
 #   section   (optional) panel heading. Apps with the same section share one
-#             bordered panel with a three-column grid; panels appear in the order
+#             bordered panel with a two-column grid; panels appear in the order
 #             their section is first used. No section = a panel without heading.
 #
 # Resolution order for the Open button: url_file -> url -> http://<host>:<port>
@@ -63,6 +63,16 @@ hint     = "Lokale KI-Extraktion von Tabellen aus Dateien, Dokumenten, etc. nach
 icon     = "📑"
 port     = 8570
 url      = "https://ai.brenk.com/tbl/"
+section  = "Services"
+
+# Reserved: not built yet. No url and nothing on 8580, so the card shows
+# Offline with a disabled button. Once the app exists, add its nginx path and
+# url = "https://ai.brenk.com/<path>/" (docs/reverse-proxy.md).
+[[apps]]
+name     = "KI-Bericht nach PPTX"
+hint     = "Konvertiere Bericht nach Präsentation und umgekehrt"
+icon     = "📽️"
+port     = 8580
 section  = "Services"
 
 # Template — copy, uncomment, fill in. Give the app a path in the nginx config

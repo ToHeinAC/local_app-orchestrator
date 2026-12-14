@@ -14,7 +14,7 @@ from src.config import load_config
 from src.registry import RegistryError, load_apps
 
 CFG = load_config()
-COLUMNS = 3
+COLUMNS = 2
 
 TITLE = "KI-Anwendungen"
 SUBTITLE = "Lokale BRENK-KI-Werkzeuge auf internem Server — wählen Sie eine Anwendung."
@@ -84,7 +84,7 @@ def main() -> None:
         st.info(EMPTY)
         return
 
-    # One bordered panel per section, stacked; the cards inside form a three-column grid.
+    # One bordered panel per section, stacked; the cards inside form a two-column grid.
     for title, group in _sections(apps).items():
         with st.container(border=True):
             if title:

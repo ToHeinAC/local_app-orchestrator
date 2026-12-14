@@ -60,16 +60,17 @@ KI-Anwendungen                      <- title
 Lokale BRENK-KI-Werkzeuge …         <- subtitle caption
 --------------------------------
 +-- Wissensmanagement -------------------------+   <- one panel per registry `section`
-| [ 📚 Wiki ]    [ 🧠 BrAIn ]                  |   <- three-column grid inside the panel
+| [ 📚 Wiki ]    [ 🧠 BrAIn ]                  |   <- two-column grid inside the panel
 +----------------------------------------------+
 +-- Services ----------------------------------+
-| [ 🔎 Summary ] [ 🌐 Übersetzer ] [ 📑 Tabellen ] |
+| [ 🔎 Summary ] [ 🌐 Übersetzer ]             |
+| [ 📑 Tabellen ] [ 📽️ Bericht nach PPTX ]       |
 +----------------------------------------------+
 [ Status aktualisieren ]
 ```
 
 Each registry `section` becomes one **bordered panel** with a heading and a
-**three-column grid** (`COLUMNS` in `app.py`); panels stack in the order their
+**two-column grid** (`COLUMNS` in `app.py`); panels stack in the order their
 section is first used, cards in registry order. The split is data-driven —
 `app.py` names no app. An app without a section gets a panel without heading.
 
