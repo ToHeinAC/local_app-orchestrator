@@ -70,8 +70,10 @@ def main() -> None:
     )
     st.markdown(theme.build_css(), unsafe_allow_html=True)
 
-    st.title(TITLE)
-    st.caption(SUBTITLE)
+    # Subtitle sits top right, beside the title, so the first panel follows directly.
+    left, right = st.columns(2, vertical_alignment="center")
+    left.title(TITLE)
+    right.caption(SUBTITLE, text_alignment="right")
 
     try:
         apps = load_apps(CFG.apps_file)

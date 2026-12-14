@@ -56,9 +56,7 @@ shell from the TOML before Python runs. **Keep the two in sync.**
 `layout="wide"`, sidebar collapsed (there is nothing in it):
 
 ```
-KI-Anwendungen                      <- title
-Lokale BRENK-KI-Werkzeuge …         <- subtitle caption
---------------------------------
+KI-Anwendungen        Lokale BRENK-KI-Werkzeuge …   <- title left, subtitle caption top right
 +-- Wissensmanagement -------------------------+   <- one panel per registry `section`
 | [ 📚 Wiki ]    [ 🧠 BrAIn ]                  |   <- two-column grid inside the panel
 +----------------------------------------------+
